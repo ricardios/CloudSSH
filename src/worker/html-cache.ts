@@ -50,7 +50,7 @@ export function createHtmlResponse(request: Request, rdpHome?: 'public' | 'accou
 
   const baseHeaders = {
     ETag: etag,
-    'Cache-Control': rdpHome ? 'private, no-cache, no-transform' : 'no-cache, no-transform',
+    'Cache-Control': rdpHome ? 'private, no-cache' : 'no-cache',
     ...(rdpHome ? { Vary: 'Cookie' } : {}),
     ...(isolated ? { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' } : {}),
     'X-Content-Type-Options': 'nosniff',
